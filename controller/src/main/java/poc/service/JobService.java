@@ -4,17 +4,16 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.UUID;
+import lombok.extern.slf4j.Slf4j;
 import org.jobrunr.scheduling.JobScheduler;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import poc.common.Constants;
 import poc.processor.UserJob;
 
+@Slf4j
 @Service
 public class JobService {
-    private static final Logger log = LoggerFactory.getLogger(JobService.class);
-    public static final Duration MAX_DELAY = Duration.ofDays(365000);
     private final JobScheduler jobScheduler;
     private final Duration defaultDelay;
 
@@ -40,17 +39,20 @@ public class JobService {
         try {
             jobScheduler.schedule(jobId, scheduledFor, (UserJob job) -> job.execute(userId, key, dueMillis));
         } catch (RuntimeException ex) {
-            log.error("event=job_schedule_failed jobId={} scheduledFor={}", jobId, scheduledFor, ex);
+            log.error("event=job_schedule_failed jobId={} scheduledFor={}",
+                    jobId, scheduledFor.atZone(Constants.IST).toOffsetDateTime(), ex);
             throw ex;
         }
         log.info("event=job_scheduled jobId={} requestedAt={} scheduledFor={} delayMs={}",
-                jobId, requestedAt, scheduledFor, delay.toMillis());
+                jobId, requestedAt.atZone(Constants.IST).toOffsetDateTime(),
+                scheduledFor.atZone(Constants.IST).toOffsetDateTime(), delay.toMillis());
         return new Receipt(jobId, userId, requestedAt, scheduledFor);
     }
 
     private static void validateDelay(Duration delay) {
-        if (delay.compareTo(Duration.ofSeconds(1)) < 0 || delay.compareTo(MAX_DELAY) > 0) {
-            throw new IllegalArgumentException("Delay must be between 1 second and " + MAX_DELAY);
+        if (delay.compareTo(Constants.MIN_DELAY) < 0 || delay.compareTo(Constants.MAX_DELAY) > 0) {
+            throw new IllegalArgumentException("Delay must be between "
+                     + Constants.MIN_DELAY.toSeconds() + " second and " + Constants.MAX_DELAY);
         }
     }
 

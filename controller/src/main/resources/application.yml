@@ -13,13 +13,15 @@ jobrunr:
   background-job-server:
     enabled: false
   dashboard:
-    enabled: true
-    port: 8000
+    enabled: false
+    port: 8001
 
 jobs:
-  default-delay: 1h
+  default-delay: 2m
 
 logging:
+  pattern:
+    dateformat: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX,Asia/Kolkata"
   level:
     root: INFO
     poc: ${APP_LOG_LEVEL:INFO}

@@ -18,9 +18,11 @@ jobrunr:
     poll-interval-in-seconds: 5
   dashboard:
     enabled: true
-    port: 8001
+    port: 8000
 
 logging:
+  pattern:
+    dateformat: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX,Asia/Kolkata"
   level:
     root: INFO
     poc: ${APP_LOG_LEVEL:INFO}

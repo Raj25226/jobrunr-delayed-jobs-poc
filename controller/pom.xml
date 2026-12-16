@@ -9,26 +9,12 @@
   <dependencies>
     <dependency>
       <groupId>com.example</groupId>
-      <artifactId>processor</artifactId>
-      <classifier>api</classifier>
+      <artifactId>common</artifactId>
       <version>${project.version}</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-webmvc</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-jdbc</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.postgresql</groupId>
-      <artifactId>postgresql</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.jobrunr</groupId>
-      <artifactId>jobrunr-spring-boot-4-starter</artifactId>
-      <version>9.0.1</version>
     </dependency>
   </dependencies>
   <build>

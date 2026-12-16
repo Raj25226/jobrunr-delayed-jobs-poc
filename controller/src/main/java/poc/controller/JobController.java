@@ -1,13 +1,13 @@
 package poc.controller;
 
 import java.time.Duration;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import poc.common.Constants;
 import poc.service.JobService;
 import poc.service.JobService.Receipt;
 
@@ -27,7 +27,7 @@ public class JobController {
         if (delaySeconds == null) {
             return jobService.schedule(userId);
         }
-        if (delaySeconds <= 0 || delaySeconds > JobService.MAX_DELAY.toSeconds()) {
+        if (delaySeconds < Constants.MIN_DELAY.toSeconds() || delaySeconds > Constants.MAX_DELAY.toSeconds()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Delay outside supported range");
         }
         return jobService.schedule(userId, Duration.ofSeconds(delaySeconds));
