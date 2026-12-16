@@ -1,0 +1,27 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: processor
+  main:
+    web-application-type: none
+    keep-alive: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: admin
+    password: ${SPRING_DATASOURCE_PASSWORD:admin}
+
+jobrunr:
+  background-job-server:
+    enabled: true
+    poll-interval-in-seconds: 5
+  dashboard:
+    enabled: true
+    port: 8001
+
+logging:
+  level:
+    root: INFO
+    poc: ${APP_LOG_LEVEL:INFO}
+    org.jobrunr: INFO
